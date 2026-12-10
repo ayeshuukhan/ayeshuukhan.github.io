@@ -10,6 +10,18 @@
     />
     <meta name="author" content="Ayesha Sadiqa Khan" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <script>
+      // Apply the saved theme before the page paints, so it never flashes the wrong one.
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        var root = document.documentElement;
+        root.classList.add(t);
+        root.style.colorScheme = t;
+      } catch (e) {}
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/og-image.png" />
@@ -27,8 +39,8 @@
       name="twitter:description"
       content="Portfolio of Ayesha Sadiqa Khan - Agentic AI developer focused on LLM agents, RAG, machine learning, and Python/FastAPI systems."
     />
-    <script type="module" crossorigin src="/assets/index-mx_d47VY.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Xy6pg0j3.css">
+    <script type="module" crossorigin src="/assets/index-DNSM4o18.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-opyWX5xu.css">
   </head>
 
   <body>
