@@ -189,7 +189,17 @@
   .tilt-card {
     position: relative;
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform 0.2s ease-out;
+    transition:
+      transform 0.2s ease-out,
+      scale 0.15s ease-out;
+  }
+
+  .tilt-card[data-pressed] {
+    scale: 0.96;
+  }
+
+  .tilt-card[data-pressed]::after {
+    opacity: 1;
   }
 
   .tilt-card::after {
@@ -307,6 +317,10 @@
 
   .tilt-card {
     transform: none;
+  }
+
+  .tilt-card[data-pressed] {
+    scale: none;
   }
 
   .title-letter {

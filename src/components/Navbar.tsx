@@ -47,32 +47,46 @@ const Navbar = () => {
         </div>
 
         <div className="md:hidden flex items-center justify-between">
-          <button onClick={() => setOpen(!open)} className="nav-link">
+          <button onClick={() => setOpen(!open)} aria-expanded={open} className="nav-link">
             {open ? "Close" : "Menu"}
           </button>
           <ThemeControls />
         </div>
 
-        {open && (
-          <div className="md:hidden flex flex-col items-center gap-4 mt-6">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="nav-link"
-                onClick={() => setOpen(false)}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={
-                  link.href.startsWith("http")
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-              >
-                {link.label}
-              </a>
-            ))}
+        {/* Always in the page so it can slide. "invisible" keeps a closed menu out of reach. */}
+        <div
+          className={`md:hidden grid transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none ${
+            open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="flex flex-col items-center gap-4 pt-6">
+              {links.map((link, i) => (
+                <span
+                  key={link.href}
+                  style={{ transitionDelay: open ? `${i * 40}ms` : "0ms" }}
+                  className={`transition-all duration-300 motion-reduce:transition-none ${
+                    open ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
+                  }`}
+                >
+                  <a
+                    href={link.href}
+                    className="nav-link"
+                    onClick={() => setOpen(false)}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      link.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                  >
+                    {link.label}
+                  </a>
+                </span>
+              ))}
+            </div>
           </div>
-        )}
+        </div>
       </div>
     </nav>
   );
