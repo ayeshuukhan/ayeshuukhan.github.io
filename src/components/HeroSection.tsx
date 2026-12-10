@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { Github, Linkedin, Mail, ChevronDown, Globe } from "lucide-react";
 
 const roles = [
@@ -7,6 +7,9 @@ const roles = [
   "Machine Learning Engineer",
   "Python / FastAPI Systems",
 ];
+
+// Sets the delay of an entrance animation (see .hero-rise in index.css).
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 const HeroSection = () => {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -97,6 +100,9 @@ const HeroSection = () => {
 
     let raf = 0;
     const draw = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const rgb = styles.getPropertyValue("--matrix-rgb").trim() || "96, 165, 250";
+      const dimRgb = styles.getPropertyValue("--matrix-dim-rgb").trim() || "59, 98, 160";
       ctx.clearRect(0, 0, W, H);
       ctx.font = "13px monospace";
       for (const c of cols) {
@@ -105,7 +111,7 @@ const HeroSection = () => {
           if (cy < 0) continue;
           const ch = c.s[cy % c.s.length];
           const a = (1 - k / c.t) * (ch.h ? 0.95 : 0.2);
-          ctx.fillStyle = ch.h ? `rgba(96,165,250,${a})` : `rgba(59,98,160,${a})`;
+          ctx.fillStyle = ch.h ? `rgba(${rgb},${a})` : `rgba(${dimRgb},${a})`;
           ctx.fillText(ch.b, c.x, cy * SZ);
         }
         c.y += c.v;
@@ -124,7 +130,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="min-h-screen flex flex-col justify-center items-center relative px-6 overflow-hidden bg-gradient-to-b from-[#10141b] to-background">
+    <section className="min-h-screen flex flex-col justify-center items-center relative px-6 overflow-hidden bg-gradient-to-b from-[hsl(var(--hero-from))] to-background">
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full z-0 pointer-events-none"
@@ -154,7 +160,7 @@ const HeroSection = () => {
       </div>
 
       <div className="text-center relative z-10">
-        <div className="inline-flex items-center gap-2 px-4 py-2 mb-8 border border-foreground/30 bg-background/80 backdrop-blur-md shadow-sm">
+        <div style={delay(100)} className="hero-rise inline-flex items-center gap-2 px-4 py-2 mb-8 border border-foreground/30 bg-background/80 backdrop-blur-md shadow-sm">
           <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.5)]" />
           <span className="font-mono text-xs text-foreground/90 tracking-[0.15em] uppercase font-medium">
             Open to opportunities
@@ -165,12 +171,16 @@ const HeroSection = () => {
           className="heading-brutal leading-[0.85]"
           style={{ fontSize: "clamp(48px, 10vw, 130px)" }}
         >
-          Ayesha Sadiqa 
+          <span style={delay(250)} className="hero-rise inline-block">
+            Ayesha Sadiqa
+          </span>
           <br />
-          <span className="text-foreground/20">Khan.</span>
+          <span style={delay(400)} className="hero-rise inline-block">
+            <span className="shimmer-text">Khan.</span>
+          </span>
         </h1>
 
-        <div className="mt-6 h-8 flex items-center justify-center">
+        <div style={delay(600)} className="hero-rise mt-6 h-8 flex items-center justify-center">
           <span className="font-mono text-sm md:text-base tracking-[0.2em] text-foreground/50">
             {"< "}
           </span>
@@ -199,10 +209,11 @@ const HeroSection = () => {
             "Docker",
             "Kafka",
             "PostgreSQL"
-          ].map((tech) => (
+          ].map((tech, i) => (
             <span
               key={tech}
-              className="px-3 py-1 font-mono text-xs border-2 border-foreground/40 text-foreground/80 font-medium tracking-wider hover:bg-foreground hover:text-background transition-all duration-300 cursor-default"
+              style={delay(750 + i * 60)}
+              className="hero-rise px-3 py-1 font-mono text-xs border-2 border-foreground/40 text-foreground/80 font-medium tracking-wider hover:bg-foreground hover:text-background transition-all duration-300 cursor-default"
             >
               {tech}
             </span>
@@ -228,31 +239,32 @@ const HeroSection = () => {
             },
             {
               Icon: Mail,
-              href: "mailto:ak31khan.03@gmail",
+              href: "mailto:ak31khan.03@gmail.com",
               label: "Email",
             },
           ].map(({ Icon, href, label }, i) => (
             <a
               key={i}
+              style={delay(1250 + i * 80)}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="group relative inline-flex items-center justify-center p-3 border-2 border-foreground bg-card text-foreground transition-all duration-300 shadow-[4px_4px_0px_0px_rgba(255,255,255,0.3)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] hover:bg-foreground hover:text-background"
+              className="hero-rise group relative inline-flex items-center justify-center p-3 border-2 border-foreground bg-card text-foreground transition-all duration-300 shadow-[4px_4px_0px_0px_hsl(var(--brand)/0.45)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] hover:bg-foreground hover:text-background"
             >
               <Icon className="w-5 h-5" />
             </a>
           ))}
         </div>
 
-        <div className="mt-10">
+        <div style={delay(1650)} className="hero-rise mt-10">
           <a
             href={`${import.meta.env.BASE_URL}resume.pdf`}
             download="Ayesha_Sadiqa_Khan_CV.pdf"
-            className="group relative inline-flex items-center gap-2 px-8 py-4 border-2 border-foreground bg-foreground text-background text-sm font-bold tracking-[0.2em] uppercase transition-all duration-300 shadow-[8px_8px_0px_0px_rgba(255,255,255,0.12)] hover:bg-foreground hover:text-foreground hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.3)]"
+            className="group relative inline-flex items-center gap-2 px-8 py-4 border-2 border-foreground bg-foreground text-background text-sm font-bold tracking-[0.2em] uppercase transition-all duration-300 shadow-[8px_8px_0px_0px_hsl(var(--brand)/0.2)] hover:bg-foreground hover:text-foreground hover:shadow-[8px_8px_0px_0px_hsl(var(--brand)/0.45)]"
           >
             <span>Download CV</span>
-            <span className="w-2 h-2 border-r-2 border-b-2 border-current rotate-45 -translate-y-[1px] group-hover:translate-y-[1px] transition-transform duration-300"></span>
+            <span className="w-2 h-2 border-r-2 border-b-2 border-current rotate-45 -translate-y-[1px] group-hover:translate-y-[1px] transition-transform duration-300 motion-safe:animate-bounce"></span>
           </a>
         </div>
       </div>

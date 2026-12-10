@@ -2,7 +2,7 @@ import { GitHubCalendar } from "react-github-calendar";
 
 const GithubGraph = () => {
   return (
-    <div className="border-4 border-foreground p-4 bg-card text-foreground hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.3)] transition-all duration-300">
+    <div className="border-4 border-foreground p-4 bg-card text-foreground hover:shadow-[8px_8px_0px_0px_hsl(var(--brand)/0.45)] transition-all duration-300">
       <h3 className="font-mono text-xl font-bold mb-4 border-b-2 border-foreground pb-2 uppercase tracking-tighter">
         GitHub Activity_
       </h3>

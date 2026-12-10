@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -10,6 +10,18 @@
     />
     <meta name="author" content="Ayesha Sadiqa Khan" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <script>
+      // Apply the saved theme before the page paints, so it never flashes the wrong one.
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        var root = document.documentElement;
+        root.classList.add(t);
+        root.style.colorScheme = t;
+      } catch (e) {}
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/og-image.png" />

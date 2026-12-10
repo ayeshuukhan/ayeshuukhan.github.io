@@ -1,12 +1,13 @@
 import { useState } from "react";
 import SectionBlock from "./SectionBlock";
+import Reveal from "./Reveal";
 import { Mail, MapPin, Copy, Check, Linkedin, Globe, Github } from "lucide-react";
 
 const ContactSection = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [copied, setCopied] = useState(false);
 
-  const contactEmail = "ak31khan.03@gmail";
+  const contactEmail = "ak31khan.03@gmail.com";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,6 +29,7 @@ const ContactSection = () => {
   return (
     <SectionBlock id="contact" title="Get in touch">
       <div className="grid md:grid-cols-2 gap-8 md:gap-20">
+        <Reveal>
         <div className="space-y-8 md:space-y-10">
           <p className="text-foreground/80 leading-relaxed font-light text-lg">
             I am open to Agentic AI and machine learning opportunities.
@@ -87,7 +89,7 @@ const ContactSection = () => {
                   Icon: Globe,
                   href: "https://ayeshuukhan.github.io/",
                 },
-                { Icon: Mail, href: "mailto:ak31khan.03@gmailcom" },
+                { Icon: Mail, href: "mailto:ak31khan.03@gmail.com" },
               ].map(({ Icon, href }, i) => (
                 <a
                   key={i}
@@ -103,6 +105,9 @@ const ContactSection = () => {
           </div>
         </div>
 
+        </Reveal>
+
+        <Reveal delay={200}>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="group relative">
             <input
@@ -148,13 +153,14 @@ const ContactSection = () => {
 
           <button
             type="submit"
-            className="w-full group relative flex items-center justify-center gap-3 px-8 py-4 bg-foreground text-background font-mono uppercase tracking-widest overflow-hidden transition-all duration-300 shadow-[8px_8px_0px_0px_rgba(255,255,255,0.12)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,0.5)] hover:-translate-y-1 active:translate-y-0 active:shadow-none"
+            className="w-full group relative flex items-center justify-center gap-3 px-8 py-4 bg-foreground text-background font-mono uppercase tracking-widest overflow-hidden transition-all duration-300 shadow-[8px_8px_0px_0px_hsl(var(--brand)/0.2)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,0.5)] hover:-translate-y-1 active:translate-y-0 active:shadow-none"
           >
             <span className="relative z-10 font-bold">Send via Email</span>
             <Mail className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
             <div className="absolute inset-0 bg-neutral-700 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
           </button>
         </form>
+        </Reveal>
       </div>
     </SectionBlock>
   );

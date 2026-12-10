@@ -1,5 +1,7 @@
 import { Github, ExternalLink } from "lucide-react";
 import SectionBlock from "./SectionBlock";
+import Reveal from "./Reveal";
+import TiltCard from "./TiltCard";
 import { Badge } from "./ui/badge";
 
 type Project = {
@@ -66,10 +68,11 @@ const projects: Project[] = [
 const ProjectsSection = () => (
   <SectionBlock id="projects" title="Projects">
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {projects.map((project) => (
+      {projects.map((project, i) => (
+        <Reveal key={project.title} delay={(i % 3) * 120} className="h-full">
+        <TiltCard className="h-full">
         <div
-          key={project.title}
-          className="group relative border-2 border-foreground p-5 flex flex-col justify-between hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.3)] hover:-translate-x-1 hover:-translate-y-1 transition-all duration-300 bg-card"
+          className="group relative h-full border-2 border-foreground p-5 flex flex-col justify-between hover:shadow-[8px_8px_0px_0px_hsl(var(--brand)/0.45)] hover:-translate-x-1 hover:-translate-y-1 transition-all duration-300 bg-card"
         >
           <div>
             <h3 className="text-xl font-black text-foreground group-hover:underline decoration-4 underline-offset-4 break-words">
@@ -97,7 +100,7 @@ const ProjectsSection = () => (
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-4 py-2 border-2 border-foreground bg-card text-[10px] font-black uppercase tracking-wider transition-all duration-300 shadow-[4px_4px_0px_0px_rgba(255,255,255,0.3)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-foreground hover:text-background"
+                className="flex items-center justify-center gap-2 px-4 py-2 border-2 border-foreground bg-card text-[10px] font-black uppercase tracking-wider transition-all duration-300 shadow-[4px_4px_0px_0px_hsl(var(--brand)/0.45)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-foreground hover:text-background"
               >
                 <Github className="w-3.5 h-3.5" />
                 Source
@@ -106,7 +109,7 @@ const ProjectsSection = () => (
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-4 py-2 border-2 border-foreground bg-card text-[10px] font-black uppercase tracking-wider transition-all duration-300 shadow-[4px_4px_0px_0px_rgba(255,255,255,0.3)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-foreground hover:text-background"
+                className="flex items-center justify-center gap-2 px-4 py-2 border-2 border-foreground bg-card text-[10px] font-black uppercase tracking-wider transition-all duration-300 shadow-[4px_4px_0px_0px_hsl(var(--brand)/0.45)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-foreground hover:text-background"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 View Repo
@@ -114,6 +117,8 @@ const ProjectsSection = () => (
             </div>
           )}
         </div>
+        </TiltCard>
+        </Reveal>
       ))}
     </div>
   </SectionBlock>

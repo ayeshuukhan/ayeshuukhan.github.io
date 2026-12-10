@@ -9,11 +9,13 @@ import ContactSection from "@/components/ContactSection";
 import ScrollToTop from "@/components/ScrollToTop";
 import Terminal from "@/components/Terminal";
 import Finale from "@/components/Finale";
+import ScrollProgress from "@/components/ScrollProgress";
 import CertificatesSection from "@/components/CertificatesSection";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <ScrollProgress />
       <Navbar />
       <ScrollToTop />
       <Terminal />

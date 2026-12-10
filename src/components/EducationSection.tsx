@@ -1,4 +1,5 @@
 ﻿import SectionBlock from "./SectionBlock";
+import Reveal from "./Reveal";
 
 const education = [
   {
@@ -22,10 +23,10 @@ const education = [
 const EducationSection = () => (
   <SectionBlock id="education" title="Education & Certifications">
     <div className="space-y-10">
-      {education.map((item) => (
+      {education.map((item, i) => (
+        <Reveal key={`${item.degree}-${item.school}`} delay={i * 120}>
         <div
-          key={`${item.degree}-${item.school}`}
-          className="border-l-2 border-foreground/10 pl-6 py-2 hover:border-foreground transition-colors duration-300"
+          className="border-l-2 border-foreground/10 pl-6 py-2 hover:border-brand hover:pl-8 transition-all duration-300"
         >
           <h3 className="text-lg md:text-xl font-bold text-foreground">
             {item.degree}
@@ -38,6 +39,7 @@ const EducationSection = () => (
             </span>
           </div>
         </div>
+        </Reveal>
       ))}
     </div>
   </SectionBlock>

@@ -1,4 +1,6 @@
 import SectionBlock from "./SectionBlock";
+import Reveal from "./Reveal";
+import TiltCard from "./TiltCard";
 import { ExternalLink } from "lucide-react";
 
 // Put images in public/certs/ (cert1.png ...) and edit this list.
@@ -18,19 +20,20 @@ const certificates = [
 const CertificatesSection = () => (
   <SectionBlock id="certificates" title="Certificates">
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {certificates.map((c) => (
+      {certificates.map((c, i) => (
+        <Reveal key={c.title} delay={(i % 3) * 120}>
+        <TiltCard>
         <a
-          key={c.title}
           href={c.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex flex-col h-[300px] border-2 border-foreground p-4 bg-card hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.3)] hover:-translate-x-1 hover:-translate-y-1 transition-all duration-300"
+          className="group flex flex-col h-[300px] border-2 border-foreground p-4 bg-card hover:shadow-[8px_8px_0px_0px_hsl(var(--brand)/0.45)] hover:-translate-x-1 hover:-translate-y-1 transition-all duration-300"
         >
           <div className="h-40 w-full bg-secondary border border-foreground/10 overflow-hidden mb-4">
             <img
               src={`${import.meta.env.BASE_URL}${c.image}`}
               alt={c.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none"
               onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
             />
           </div>
@@ -42,6 +45,8 @@ const CertificatesSection = () => (
             View credential <ExternalLink className="w-3 h-3" />
           </span>
         </a>
+        </TiltCard>
+        </Reveal>
       ))}
     </div>
   </SectionBlock>

@@ -1,5 +1,6 @@
 import SectionBlock from "./SectionBlock";
 import GithubGraph from "./GithubGraph";
+import Reveal from "./Reveal";
 
 const skillCategories = [
   {
@@ -79,15 +80,7 @@ const SkillsSection = () => (
   <SectionBlock id="skills" title="Technical Skills">
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
       {skillCategories.map((category, idx) => (
-        <div
-          key={category.title}
-          className="group opacity-0 animate-in fade-in slide-in-from-bottom-4 fill-mode-forwards"
-          style={{
-            animationDelay: `${idx * 100}ms`,
-            animationDuration: "600ms",
-            animationFillMode: "forwards",
-          }}
-        >
+        <Reveal key={category.title} delay={(idx % 3) * 120} className="group">
           <div className="flex flex-col h-full border-t-2 border-foreground pt-4">
             <h3 className="text-xs font-mono uppercase tracking-[0.2em] mb-6 text-foreground/40 group-hover:text-foreground transition-colors duration-300">
               {category.title}
@@ -96,14 +89,14 @@ const SkillsSection = () => (
               {category.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="px-3 py-1.5 border border-foreground/5 text-xs font-medium hover:border-foreground hover:bg-foreground hover:text-background transition-all duration-300 cursor-default"
+                  className="px-3 py-1.5 border border-foreground/5 text-xs font-medium hover:border-foreground hover:bg-foreground hover:text-background hover:-translate-y-0.5 transition-all duration-300 cursor-default"
                 >
                   {skill}
                 </span>
               ))}
             </div>
           </div>
-        </div>
+        </Reveal>
       ))}
     </div>
 

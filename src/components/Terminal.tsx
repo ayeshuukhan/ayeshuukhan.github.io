@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   X,
   Terminal as TerminalIcon,
@@ -121,7 +121,7 @@ const Terminal = () => {
                 href="mailto:ak31khan.03@gmail.com"
                 className="text-blue-400 hover:underline"
               >
-                ak31khan.03@gmail
+                ak31khan.03@gmail.com
               </a>
             </p>
             <p>

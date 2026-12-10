@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ThemeControls from "./ThemeControls";
 
 const links = [
   { label: "About", href: "#about" },
@@ -15,7 +16,10 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 py-6 bg-background/80 backdrop-blur-sm">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-6 relative">
+        <div className="hidden xl:block absolute right-6 top-1/2 -translate-y-1/2">
+          <ThemeControls />
+        </div>
         <div className="hidden md:flex items-center justify-center gap-0">
           {links.map((link, i) => (
             <span key={link.href} className="flex items-center">
@@ -38,10 +42,15 @@ const Navbar = () => {
           ))}
         </div>
 
-        <div className="md:hidden flex justify-center">
+        <div className="hidden md:flex xl:hidden justify-center mt-4">
+          <ThemeControls />
+        </div>
+
+        <div className="md:hidden flex items-center justify-between">
           <button onClick={() => setOpen(!open)} className="nav-link">
             {open ? "Close" : "Menu"}
           </button>
+          <ThemeControls />
         </div>
 
         {open && (

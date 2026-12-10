@@ -34,7 +34,38 @@
     --sidebar-accent-foreground: 210 40% 96%;
     --sidebar-border: 215 25% 22%;
     --sidebar-ring: 215 20% 50%;
+    --brand: 211 100% 58%; /* the one accent colour: electric blue */
+    --page-gradient: linear-gradient(160deg, #20252d 0%, #171a20 50%, #1c2431 100%);
+    --hero-from: 218 24% 8%;
+    --matrix-rgb: 96, 165, 250;
+    --matrix-dim-rgb: 59, 98, 160;
   }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 222 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 25% 12%;
+    --primary: 222 25% 12%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 220 14% 93%;
+    --secondary-foreground: 222 25% 12%;
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 9% 38%;
+    --accent: 220 14% 93%;
+    --accent-foreground: 222 25% 12%;
+    --border: 220 12% 78%;
+    --input: 220 12% 78%;
+    --ring: 222 25% 12%;
+    --brand: 213 100% 45%;
+    --page-gradient: linear-gradient(160deg, #fafafa 0%, #f1f3f6 50%, #eaeff7 100%);
+    --hero-from: 220 25% 94%;
+    --matrix-rgb: 37, 99, 235;
+    --matrix-dim-rgb: 100, 130, 190;
+  }
+
 }
 
 @layer base {
@@ -45,13 +76,28 @@
   body {
     @apply bg-background text-foreground;
     font-family: "Inter", sans-serif;
-    background-image: linear-gradient(160deg, #20252d 0%, #171a20 50%, #1c2431 100%);
+    background-image: var(--page-gradient);
     background-attachment: fixed;    
   }
 
 
   html {
     scroll-behavior: smooth;
+  }
+
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease,
+      border-color 0.4s ease,
+      box-shadow 0.4s ease !important;
+  }
+
+  ::selection {
+    background: hsl(var(--brand) / 0.35);
   }
 
   .curzr-arrow-active,
@@ -83,12 +129,100 @@
   }
 
   .nav-link {
-    @apply uppercase text-xs tracking-[0.2em] text-foreground hover:text-foreground/70 font-medium transition-colors duration-300;
+    @apply uppercase text-xs tracking-[0.2em] text-foreground hover:text-brand font-medium transition-colors duration-300;
+    background: linear-gradient(hsl(var(--brand)), hsl(var(--brand))) no-repeat left bottom / 0 1px;
+    background-origin: content-box;
+    transition: color 0.3s ease, background-size 0.3s ease;
+  }
+
+  .nav-link:hover {
+    background-size: 100% 1px;
   }
 
   .fade-in {
     animation: fadeIn 0.8s ease-out forwards;
     opacity: 0;
+  }
+
+  .hero-rise {
+    animation: heroRise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @keyframes heroRise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      100deg,
+      hsl(var(--foreground) / 0.2) 30%,
+      hsl(var(--brand)) 50%,
+      hsl(var(--foreground) / 0.2) 70%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 5s ease-in-out 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 120% 0;
+    }
+    60%,
+    100% {
+      background-position: -120% 0;
+    }
+  }
+
+  .tilt-card {
+    position: relative;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.2s ease-out;
+  }
+
+  .tilt-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      hsl(var(--brand) / 0.18),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  @media (hover: hover) {
+    .tilt-card:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .title-letter {
+    display: inline-block;
+    transition:
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.6s ease;
+    transition-delay: var(--d, 0ms);
+  }
+
+  .title-letter-hidden {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(8deg);
   }
 
   @keyframes fadeIn {
@@ -155,4 +289,41 @@
   .animate-marquee-reverse {
     animation: marquee 60s linear infinite reverse;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-heartbeat,
+  .hero-rise,
+  .fade-in {
+    animation: none;
+    opacity: 1;
+  }
+
+  .tilt-card {
+    transform: none;
+  }
+
+  .title-letter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .shimmer-text {
+    animation: none;
+    background: none;
+    color: hsl(var(--foreground) / 0.2);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

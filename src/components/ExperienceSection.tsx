@@ -1,6 +1,14 @@
 import SectionBlock from "./SectionBlock";
+import Reveal from "./Reveal";
 
 const training = [
+  {
+    role: "Full Stack Developer",
+    company: "Anaara Developers",
+    period: "Dec 2026 - Present",
+    description:
+      "Working in the Compliance, Digitalization & Innovation department, building and maintaining the company's internal tools.",
+  },
   {
     role: "Project Intern",
     company: "National Centre of Artificial Intelligence",
@@ -91,14 +99,22 @@ type TimelineItem = {
 
 const Timeline = ({ items }: { items: TimelineItem[] }) => (
   <div className="space-y-12">
-    {items.map((exp) => (
+    {items.map((exp, i) => (
+      <Reveal key={`${exp.role}-${exp.company}`} delay={Math.min(i, 4) * 90}>
       <div
-        key={`${exp.role}-${exp.company}`}
         className="relative pl-8 md:pl-0 border-l md:border-l-0 border-foreground/20 md:grid md:grid-cols-[1fr_2fr] md:gap-8 pb-12 last:pb-0"
       >
         <div className="md:text-right md:pr-8 md:border-r border-foreground/20 relative">
-          <div className="hidden md:block absolute top-1 -right-[5px] w-[9px] h-[9px] rounded-full bg-foreground"></div>
-          <div className="md:hidden absolute top-1 -left-[5px] w-[9px] h-[9px] rounded-full bg-foreground"></div>
+          <div className="hidden md:block absolute top-1 -right-[5px] w-[9px] h-[9px] rounded-full bg-brand">
+            {exp.period.endsWith("Present") && (
+              <span className="absolute inset-0 rounded-full bg-brand animate-ping motion-reduce:animate-none" />
+            )}
+          </div>
+          <div className="md:hidden absolute top-1 -left-[5px] w-[9px] h-[9px] rounded-full bg-brand">
+            {exp.period.endsWith("Present") && (
+              <span className="absolute inset-0 rounded-full bg-brand animate-ping motion-reduce:animate-none" />
+            )}
+          </div>
 
           <h4 className="font-mono text-sm tracking-widest text-foreground/60 uppercase mb-1">
             {exp.period}
@@ -119,13 +135,14 @@ const Timeline = ({ items }: { items: TimelineItem[] }) => (
     href={exp.link}
     target="_blank"
     rel="noopener noreferrer"
-    className="inline-block mt-3 text-sm font-semibold text-blue-500 hover:text-blue-700 underline underline-offset-4 transition-colors duration-300"
+    className="inline-block mt-3 text-sm font-semibold text-brand hover:text-brand/70 underline underline-offset-4 transition-colors duration-300"
   >
     {exp.linkText || "View More"} ↗
   </a>
 )}
         </div>
       </div>
+      </Reveal>
     ))}
   </div>
 );

@@ -1,4 +1,4 @@
-﻿import { Github, Linkedin, ArrowUp, Heart, Globe, Mail } from "lucide-react";
+import { Github, Linkedin, ArrowUp, Heart, Globe, Mail } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -55,7 +55,7 @@ const Footer = () => {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 border-2 border-foreground hover:bg-foreground hover:text-background transition-all duration-300 shadow-[4px_4px_0px_0px_rgba(255,255,255,0.3)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]"
+                  className="p-3 border-2 border-foreground hover:bg-foreground hover:text-background transition-all duration-300 shadow-[4px_4px_0px_0px_hsl(var(--brand)/0.45)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]"
                   aria-label={link.label}
                 >
                   <link.icon className="w-5 h-5" />
@@ -88,7 +88,7 @@ const Footer = () => {
             </h3>
             <button
               onClick={scrollToTop}
-              className="group flex items-center gap-3 px-6 py-3 border-2 border-foreground bg-card font-bold uppercase tracking-wider transition-all duration-300 shadow-[6px_6px_0px_0px_rgba(255,255,255,0.3)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]"
+              className="group flex items-center gap-3 px-6 py-3 border-2 border-foreground bg-card font-bold uppercase tracking-wider transition-all duration-300 shadow-[6px_6px_0px_0px_hsl(var(--brand)/0.45)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]"
             >
               Top
               <ArrowUp className="w-4 h-4 group-hover:-translate-y-1 transition-transform" />
