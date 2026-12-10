@@ -1,5 +1,6 @@
-import { useState, useEffect, useRef, type CSSProperties } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import { Github, Linkedin, Mail, ChevronDown, Globe } from "lucide-react";
+import NeuralBackground from "./NeuralBackground";
 
 const roles = [
   "Agentic AI Developer",
@@ -16,7 +17,6 @@ const HeroSection = () => {
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Blinking cursor
   useEffect(() => {
@@ -49,93 +49,9 @@ const HeroSection = () => {
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, roleIndex]);
 
-  // Binary background: real ASCII bytes of AI words glow among dim random bits
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const WORDS = ["AI", "LLM", "GPT", "RAG", "AGENT", "NEURAL", "MODEL", "TRAIN"];
-    const enc = (w: string) =>
-      w.split("").map((c) => c.charCodeAt(0).toString(2).padStart(8, "0")).join("");
-    type Bit = { b: string; h: boolean };
-    const makeStream = (): Bit[] => {
-      const s: Bit[] = [];
-      while (s.length < 120) {
-        if (Math.random() < 0.4) {
-          enc(WORDS[Math.floor(Math.random() * WORDS.length)])
-            .split("")
-            .forEach((b) => s.push({ b, h: true }));
-        } else {
-          const n = 6 + Math.floor(Math.random() * 10);
-          for (let i = 0; i < n; i++) s.push({ b: Math.random() < 0.5 ? "0" : "1", h: false });
-        }
-      }
-      return s;
-    };
-
-    const SZ = 15;
-    let cols: { x: number; y: number; v: number; t: number; s: Bit[] }[] = [];
-    let W = 0;
-    let H = 0;
-    const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      const d = window.devicePixelRatio || 1;
-      W = r.width;
-      H = r.height;
-      canvas.width = W * d;
-      canvas.height = H * d;
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-      cols = Array.from({ length: Math.floor(W / SZ) }, (_, i) => ({
-        x: i * SZ,
-        y: -Math.random() * 60,
-        v: 0.12 + Math.random() * 0.25,
-        t: 14 + Math.floor(Math.random() * 16),
-        s: makeStream(),
-      }));
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    let raf = 0;
-    const draw = () => {
-      const styles = getComputedStyle(document.documentElement);
-      const rgb = styles.getPropertyValue("--matrix-rgb").trim() || "96, 165, 250";
-      const dimRgb = styles.getPropertyValue("--matrix-dim-rgb").trim() || "59, 98, 160";
-      ctx.clearRect(0, 0, W, H);
-      ctx.font = "13px monospace";
-      for (const c of cols) {
-        for (let k = 0; k < c.t; k++) {
-          const cy = Math.floor(c.y) - k;
-          if (cy < 0) continue;
-          const ch = c.s[cy % c.s.length];
-          const a = (1 - k / c.t) * (ch.h ? 0.95 : 0.2);
-          ctx.fillStyle = ch.h ? `rgba(${rgb},${a})` : `rgba(${dimRgb},${a})`;
-          ctx.fillText(ch.b, c.x, cy * SZ);
-        }
-        c.y += c.v;
-        if ((c.y - c.t) * SZ > H) {
-          c.y = -Math.random() * 20;
-          c.s = makeStream();
-        }
-      }
-      raf = requestAnimationFrame(draw);
-    };
-    draw();
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
   return (
-    <section className="min-h-screen flex flex-col justify-center items-center relative px-6 overflow-hidden bg-gradient-to-b from-[hsl(var(--hero-from))] to-background">
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full z-0 pointer-events-none"
-        style={{ WebkitMaskImage: "linear-gradient(#000 60%, transparent)", maskImage: "linear-gradient(#000 60%, transparent)" }}
-      />
+    <section className="min-h-screen flex flex-col justify-center items-center relative px-6 overflow-hidden hero-glow">
+      <NeuralBackground />
 
       <div className="absolute top-28 left-6 md:left-10 z-10 hidden md:block">
         <p className="font-mono text-xs text-foreground/60 leading-relaxed font-medium">

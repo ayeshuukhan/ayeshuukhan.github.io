@@ -94,19 +94,19 @@ const Terminal = () => {
       case "projects":
         return (
           <div className="flex flex-col gap-1">
-            <a href="#projects" className="text-blue-400 hover:underline">
+            <a href="#projects" className="text-white underline">
               1. Intent Based Violence Prediction System
             </a>
-            <a href="#projects" className="text-blue-400 hover:underline">
+            <a href="#projects" className="text-white underline">
               2. LogPulse
             </a>
-            <a href="#projects" className="text-blue-400 hover:underline">
+            <a href="#projects" className="text-white underline">
               3. ModelForge
             </a>
-            <a href="#projects" className="text-blue-400 hover:underline">
+            <a href="#projects" className="text-white underline">
               4. System-Resource-Monitor
             </a>
-            <a href="#projects" className="text-blue-400 hover:underline">
+            <a href="#projects" className="text-white underline">
               5. AquaVision
 
             </a>
@@ -119,7 +119,7 @@ const Terminal = () => {
               Email:{" "}
               <a
                 href="mailto:ak31khan.03@gmail.com"
-                className="text-blue-400 hover:underline"
+                className="text-white underline"
               >
                 ak31khan.03@gmail.com
               </a>
@@ -130,7 +130,7 @@ const Terminal = () => {
                 href="https://www.linkedin.com/in/ayesha-khan-6762071b4"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-400 hover:underline"
+                className="text-white underline"
               >
                 linkedin.com/in/ayesha-khan-6762071b4
               </a>
@@ -141,7 +141,7 @@ const Terminal = () => {
                 href="https://github.com/ayeshuukhan"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-400 hover:underline"
+                className="text-white underline"
               >
                 github.com/ayeshuukhan
               </a>

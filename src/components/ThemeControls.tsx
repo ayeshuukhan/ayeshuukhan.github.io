@@ -14,7 +14,7 @@ const ThemeControls = () => {
       className={`p-1.5 transition-colors duration-300 ${
         theme === value
           ? "bg-foreground text-background"
-          : "text-foreground/60 hover:text-brand"
+          : "text-foreground/60 hover:text-foreground"
       }`}
     >
       <Icon

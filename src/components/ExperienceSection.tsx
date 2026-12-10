@@ -135,7 +135,7 @@ const Timeline = ({ items }: { items: TimelineItem[] }) => (
     href={exp.link}
     target="_blank"
     rel="noopener noreferrer"
-    className="inline-block mt-3 text-sm font-semibold text-brand hover:text-brand/70 underline underline-offset-4 transition-colors duration-300"
+    className="inline-block mt-3 text-sm font-semibold text-foreground hover:text-foreground/70 underline underline-offset-4 transition-colors duration-300"
   >
     {exp.linkText || "View More"} ↗
   </a>

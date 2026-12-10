@@ -6,9 +6,9 @@
 
 @layer base {
   :root {
-    --background: 220 14% 12%;
+    --background: 261 22% 10%;
     --foreground: 210 20% 92%;
-    --card: 220 13% 16%;
+    --card: 260 18% 14%;
     --card-foreground: 210 40% 96%;
     --popover: 220 13% 16%;
     --popover-foreground: 210 40% 96%;
@@ -34,15 +34,15 @@
     --sidebar-accent-foreground: 210 40% 96%;
     --sidebar-border: 215 25% 22%;
     --sidebar-ring: 215 20% 50%;
-    --brand: 211 100% 58%; /* the one accent colour: electric blue */
-    --page-gradient: linear-gradient(160deg, #20252d 0%, #171a20 50%, #1c2431 100%);
-    --hero-from: 218 24% 8%;
-    --matrix-rgb: 96, 165, 250;
-    --matrix-dim-rgb: 59, 98, 160;
+    --brand: 263 75% 54%; /* the one accent colour: dark purple */
+    --page-gradient: linear-gradient(160deg, #221a35 0%, #15121f 50%, #261a40 100%);
+    --hero-from: 262 40% 8%;
+    --glow-alpha: 0.42;
+    --net-rgb: 147, 90, 250;
   }
 
   .light {
-    --background: 0 0% 98%;
+    --background: 260 45% 98%;
     --foreground: 222 25% 12%;
     --card: 0 0% 100%;
     --card-foreground: 222 25% 12%;
@@ -59,11 +59,11 @@
     --border: 220 12% 78%;
     --input: 220 12% 78%;
     --ring: 222 25% 12%;
-    --brand: 213 100% 45%;
-    --page-gradient: linear-gradient(160deg, #fafafa 0%, #f1f3f6 50%, #eaeff7 100%);
-    --hero-from: 220 25% 94%;
-    --matrix-rgb: 37, 99, 235;
-    --matrix-dim-rgb: 100, 130, 190;
+    --brand: 263 75% 38%;
+    --page-gradient: linear-gradient(160deg, #fbfaff 0%, #f1ecfc 50%, #e9e0fa 100%);
+    --hero-from: 261 55% 94%;
+    --glow-alpha: 0.22;
+    --net-rgb: 76, 29, 149;
   }
 
 }
@@ -129,7 +129,7 @@
   }
 
   .nav-link {
-    @apply uppercase text-xs tracking-[0.2em] text-foreground hover:text-brand font-medium transition-colors duration-300;
+    @apply uppercase text-xs tracking-[0.2em] text-foreground font-medium transition-colors duration-300;
     background: linear-gradient(hsl(var(--brand)), hsl(var(--brand))) no-repeat left bottom / 0 1px;
     background-origin: content-box;
     transition: color 0.3s ease, background-size 0.3s ease;
@@ -160,6 +160,27 @@
       transform: translateY(0);
       filter: blur(0);
     }
+  }
+
+  /* The oval is a share of the screen on phones and a fixed width on wider screens. */
+  .hero-clear {
+    --clear-width: 62%;
+    -webkit-mask-image: radial-gradient(ellipse var(--clear-width) 52% at center, transparent 68%, #000 100%);
+    mask-image: radial-gradient(ellipse var(--clear-width) 52% at center, transparent 68%, #000 100%);
+  }
+
+  @media (min-width: 700px) {
+    .hero-clear {
+      --clear-width: 430px;
+    }
+  }
+
+  /* Soft purple light in the corners of the hero, away from the text. */
+  .hero-glow {
+    background-image:
+      radial-gradient(60% 55% at 0% 15%, rgba(109, 40, 217, var(--glow-alpha)), transparent 70%),
+      radial-gradient(55% 55% at 100% 70%, rgba(126, 34, 206, var(--glow-alpha)), transparent 70%),
+      linear-gradient(hsl(var(--hero-from)), hsl(var(--background)));
   }
 
   .shimmer-text {
