@@ -11,6 +11,7 @@ import Terminal from "@/components/Terminal";
 import Finale from "@/components/Finale";
 import ScrollProgress from "@/components/ScrollProgress";
 import CertificatesSection from "@/components/CertificatesSection";
+import PacmanStrip from "@/components/PacmanStrip";
 
 const Index = () => {
   return (
@@ -26,6 +27,7 @@ const Index = () => {
       <ProjectsSection />
       <SkillsSection />
       <CertificatesSection />
+      <PacmanStrip />
       <ContactSection />
       <Finale />
     </div>
