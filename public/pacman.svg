@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
+  <rect width="800" height="200" fill="#000000"/>
+  <!-- maze walls -->
+  <rect x="8" y="40" width="784" height="120" rx="24" fill="none" stroke="#2121de" stroke-width="4"/>
+  <rect x="20" y="52" width="760" height="96" rx="14" fill="none" stroke="#2121de" stroke-width="2"/>
+
+  <!-- dots: each disappears when Pac-Man reaches it and returns when the loop restarts -->
+  <g fill="#ffb8ae">
+    <rect x="38" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.0814;0.0824;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="78" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.1279;0.1289;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="118" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.1744;0.1754;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="158" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.2209;0.2219;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="198" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.2674;0.2684;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="238" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.314;0.315;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="278" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.3605;0.3615;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="318" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.407;0.408;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="358" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.4535;0.4545;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="398" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.5;0.501;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="438" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.5465;0.5475;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="478" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.593;0.594;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="518" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.6395;0.6405;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="558" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.686;0.687;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="598" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.7326;0.7336;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="638" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.779;0.78;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="678" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.8256;0.8266;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="718" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.8721;0.8731;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+    <rect x="758" y="98" width="4" height="4"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.9186;0.9196;0.99;1" dur="12s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <defs>
+    <!-- one ghost shape; the body takes its colour from the "color" of whoever uses it -->
+    <g id="ghost">
+      <path d="M-14,14 V-2 A14,14 0 0 1 14,-2 V14 L9,10 L5,14 L0,10 L-5,14 L-9,10 Z" fill="currentColor"/>
+      <circle cx="-5" cy="-3" r="4" fill="#ffffff"/><circle cx="5" cy="-3" r="4" fill="#ffffff"/>
+      <circle cx="-3" cy="-3" r="2" fill="#2121de"/><circle cx="7" cy="-3" r="2" fill="#2121de"/>
+    </g>
+  </defs>
+
+  <!-- Blinky (red): fast, winding left to right with a tight loop -->
+  <g color="#ff0000">
+    <animateMotion dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.35 0 0.65 1"
+      path="M-50,100 C20,60 70,135 130,100 C190,62 230,70 250,100 C275,138 215,138 225,104 C232,78 300,70 340,105 C380,138 430,70 480,92 C520,110 470,135 450,112 C440,92 520,66 580,100 C630,128 660,70 700,92 C740,112 770,130 760,100 C748,66 700,62 690,100 C680,132 760,140 860,100"/>
+    <g transform="scale(1.9)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,-1.5;0,1.5;0,-1.5" dur="0.25s" repeatCount="indefinite"/>
+      <use href="#ghost"/>
+    </g></g>
+  </g>
+
+  <!-- Pinky (pink): comes the other way, right to left -->
+  <g color="#ffb8de">
+    <animateMotion dur="8.5s" begin="-2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.35 0 0.65 1"
+      path="M860,100 C780,135 720,65 660,100 C600,135 560,70 500,100 C450,128 400,70 340,95 C290,118 330,138 360,115 C380,90 260,60 200,100 C150,135 80,70 20,100 C-10,118 -30,105 -50,100"/>
+    <g transform="scale(1.9)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,-1.5;0,1.5;0,-1.5" dur="0.3s" repeatCount="indefinite"/>
+      <use href="#ghost"/>
+    </g></g>
+  </g>
+
+  <!-- Inky (cyan): wide, slow swings from top to bottom of the maze -->
+  <g color="#00ffff">
+    <animateMotion dur="9.5s" begin="-4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.35 0 0.65 1"
+      path="M-50,125 C40,68 80,68 120,108 S200,138 240,95 S330,64 380,110 S470,140 520,100 S610,64 660,108 S760,138 860,90"/>
+    <g transform="scale(1.9)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,-1.5;0,1.5;0,-1.5" dur="0.28s" repeatCount="indefinite"/>
+      <use href="#ghost"/>
+    </g></g>
+  </g>
+
+  <!-- Clyde (orange): sharp zigzag, right to left -->
+  <g color="#ffb852">
+    <animateMotion dur="6s" begin="-1s" repeatCount="indefinite"
+      path="M860,80 L760,122 L690,76 L610,124 L540,78 L460,122 L390,80 L310,122 L240,78 L160,122 L90,80 L20,118 L-50,100"/>
+    <g transform="scale(1.9)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,-1.5;0,1.5;0,-1.5" dur="0.22s" repeatCount="indefinite"/>
+      <use href="#ghost"/>
+    </g></g>
+  </g>
+
+  <!-- Pac-Man -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="-30,100;830,100" dur="12s" repeatCount="indefinite"/>
+    <path fill="#ffe600" d="M0,0 L13.1,-9.2 A16,16 0 1,0 13.1,9.2 Z">
+      <animate attributeName="d" values="M0,0 L13.1,-9.2 A16,16 0 1,0 13.1,9.2 Z;M0,0 L16,-0.1 A16,16 0 1,0 16,0.1 Z;M0,0 L13.1,-9.2 A16,16 0 1,0 13.1,9.2 Z" dur="0.4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>
